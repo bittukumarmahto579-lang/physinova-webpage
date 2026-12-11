@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PhysiNova – AI Physical Job Academy</title>
+<meta name="description" content="Train Smart. Track Progress. Crack Your Physical Test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="toast-container" id="toastBox"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" onclick="go('home')">🏋️ <span>PhysiNova</span></a>
+  <div class="nav-links" id="navLinks">
+    <a onclick="go('home')" class="active" data-p="home">Home</a>
+    <a onclick="go('jobs')" data-p="jobs">Jobs</a>
+    <a onclick="go('tests')" data-p="tests">Physical Tests</a>
+    <a onclick="go('eligibility')" data-p="eligibility">Eligibility</a>
+    <a onclick="go('workout')" data-p="workout">Workout</a>
+    <a onclick="go('exercises')" data-p="exercises">Exercises</a>
+    <a onclick="go('mock')" data-p="mock">Mock Test</a>
+    <a onclick="go('recruitment')" data-p="recruitment">Updates</a>
+  </div>
+  <div class="nav-auth" id="navGuest">
+    <button class="btn-out" onclick="openModal('login')">Login</button>
+    <button class="btn btn-pri btn-sm" onclick="openModal('signup')">Sign Up</button>
+  </div>
+  <div class="nav-auth" id="navUser" style="display:none;position:relative">
+    <button class="user-avatar-btn" onclick="toggleDrop()" id="avatarBtn">U</button>
+    <div class="user-dropdown" id="dropMenu">
+      <a onclick="go('dashboard')">📊 Dashboard</a>
+      <a onclick="go('profile')">👤 Profile</a>
+      <a onclick="go('ai-coach')">🤖 AI Coach</a>
+      <a onclick="go('progress')">📈 Progress</a>
+      <a onclick="go('fitness-score')">🏆 Fitness Score</a>
+      <a onclick="go('gamification')">🏅 Badges</a>
+      <a onclick="go('running')">🏃 Running Tracker</a>
+      <a onclick="go('notifications')">🔔 Notifications</a>
+      <a onclick="go('admin')" id="adminLnk" style="display:none">🛡️ Admin Panel</a>
+      <a onclick="doLogout()" style="color:var(--danger)">🚪 Logout</a>
+    </div>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('mobMenu').classList.toggle('open')"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobMenu">
+  <a onclick="go('home');this.parentElement.classList.remove('open')">🏠 Home</a>
+  <a onclick="go('jobs');this.parentElement.classList.remove('open')">💼 Jobs</a>
+  <a onclick="go('tests');this.parentElement.classList.remove('open')">🏃 Physical Tests</a>
+  <a onclick="go('eligibility');this.parentElement.classList.remove('open')">🎯 Eligibility Checker</a>
+  <a onclick="go('ai-coach');this.parentElement.classList.remove('open')">🤖 AI Fitness Coach</a>
+  <a onclick="go('workout');this.parentElement.classList.remove('open')">📅 Workout Plan</a>
+  <a onclick="go('progress');this.parentElement.classList.remove('open')">📊 Progress Tracker</a>
+  <a onclick="go('fitness-score');this.parentElement.classList.remove('open')">🏆 Fitness Score</a>
+  <a onclick="go('mock');this.parentElement.classList.remove('open')">🧪 Mock Test</a>
+  <a onclick="go('exercises');this.parentElement.classList.remove('open')">📱 Exercise Library</a>
+  <a onclick="go('running');this.parentElement.classList.remove('open')">⏱️ Running Tracker</a>
+  <a onclick="go('gamification');this.parentElement.classList.remove('open')">🏅 Gamification</a>
+  <a onclick="go('recruitment');this.parentElement.classList.remove('open')">📰 Recruitment Updates</a>
+  <a onclick="go('profile');this.parentElement.classList.remove('open')">👤 Profile</a>
+  <a onclick="go('dashboard');this.parentElement.classList.remove('open')">📈 Dashboard</a>
+</div>
+
+<!-- ===================== HOME ===================== -->
+<div class="page active" id="p-home">
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">🚀 AI-Powered Physical Test Preparation</div>
+      <h1>Prepare for Your Dream <span class="g">Government Job</span></h1>
+      <p>Check physical eligibility, follow personalized training plans, track your performance and get ready for your physical test.</p>
+      <div class="hero-btns">
+        <button class="btn btn-pri btn-lg" onclick="go('eligibility')">🎯 Check Eligibility</button>
+        <button class="btn btn-sec btn-lg" onclick="go('workout')">🏃 Start Training</button>
+      </div>
+      <div class="hero-search">
+        <input type="text" placeholder="Search government jobs..." id="heroSearch" onkeyup="searchJobs(this.value)">
+        <button onclick="go('jobs')">Search</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">17+</div><div class="lbl">Government Jobs</div></div>
+        <div class="hero-stat"><div class="num">12+</div><div class="lbl">Physical Tests</div></div>
+        <div class="hero-stat"><div class="num">20+</div><div class="lbl">Exercises</div></div>
+        <div class="hero-stat"><div class="num">AI</div><div class="lbl">Fitness Coach</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="sec-hdr"><h2>How It Works</h2><p>Simple steps to prepare for your physical test</p></div>
+      <div class="g4">
+        <div class="card" style="text-align:center"><div class="card-icon">🎯</div><h3>1. Check Eligibility</h3><p>Enter your details and find out if you meet the requirements for your target job.</p></div>
+        <div class="card" style="text-align:center"><div class="card-icon">🤖</div><h3>2. Get AI Plan</h3><p>Receive a personalized workout and training plan based on your fitness level.</p></div>
+        <div class="card" style="text-align:center"><div class="card-icon">💪</div><h3>3. Train Daily</h3><p>Follow daily workouts, track your running, and build strength and endurance.</p></div>
+        <div class="card" style="text-align:center"><div class="card-icon">🏆</div><h3>4. Ace the Test</h3><p>Take mock tests, track progress, and score high in your physical examination.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Jobs -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-hdr"><h2>Popular Government Jobs</h2><p>Prepare for top uniform and defence jobs</p></div>
+      <div class="g3" id="popularJobs"></div>
+      <div style="text-align:center;margin-top:2rem"><button class="btn btn-out" onclick="go('jobs')">View All Jobs →</button></div>
+    </div>
+  </section>
+
+  <!-- Physical Test Categories -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="sec-hdr"><h2>Physical Test Categories</h2><p>Master every physical test with practice and tracking</p></div>
+      <div class="g3" id="homeTests"></div>
+    </div>
+  </section>
+
+  <!-- AI Coach CTA -->
+  <section class="sec">
+    <div class="container">
+      <div style="background:linear-gradient(135deg,#2563EB,#1D4ED8);border-radius:var(--rl);padding:3rem;text-align:center;color:#fff">
+        <div style="font-size:4rem;margin-bottom:1rem">🤖</div>
+        <h2 style="font-size:2rem;font-weight:800;margin-bottom:.5rem">AI Fitness Coach</h2>
+        <p style="opacity:.9;max-width:600px;margin:0 auto 1.5rem;font-size:1.1rem">Get personalized workout plans, running schedules, and improvement suggestions powered by AI.</p>
+        <button class="btn btn-sec btn-lg" onclick="go('ai-coach')">Start with AI Coach →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success Stories -->
+  <section class="sec sec-alt">
+    <div class="container">
+      <div class="sec-hdr"><h2>Success Stories</h2><p>Real people who cracked their physical tests</p></div>
+      <div class="g3">
+        <div class="card" style="text-align:center"><div style="font-size:3rem;margin-bottom:.5rem">👨</div><h3>Rahul Kumar</h3><p style="color:var(--sec);font-weight:600;margin-bottom:.5rem">Selected – CRPF Constable</p><p>"PhysiNova helped me improve my running from 28 min to 21 min in just 6 weeks."</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:3rem;margin-bottom:.5rem">👨</div><h3>Aman Singh</h3><p style="color:var(--sec);font-weight:600;margin-bottom:.5rem">Selected – BSF Head Constable</p><p>"The AI coach gave me the perfect plan. My push-ups went from 15 to 42 in 2 months."</p></div>
+        <div class="card" style="text-align:center"><div style="font-size:3rem;margin-bottom:.5rem">👩</div><h3>Priya Patel</h3><p style="color:var(--sec);font-weight:600;margin-bottom:.5rem">Selected – Delhi Police Constable</p><p>"Mock tests were exactly like the real thing. I was fully prepared on test day."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec-hdr"><h2>Frequently Asked Questions</h2></div>
+      <div style="max-width:800px;margin:0 auto" id="faqBox"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><h4>🏋️ PhysiNova</h4><p style="color:#94A3B8;font-size:.9rem;margin-top:.5rem">Train Smart. Track Progress. Crack Your Physical Test.</p></div>
+      <div><h4>Quick Links</h4><a onclick="go('jobs')">Government Jobs</a><a onclick="go('tests')">Physical Tests</a><a onclick="go('eligibility')">Eligibility Checker</a><a onclick="go('workout')">Workout Plans</a></div>
+      <div><h4>Training</h4><a onclick="go('ai-coach')">AI Fitness Coach</a><a onclick="go('exercises')">Exercise Library</a><a onclick="go('mock')">Mock Tests</a><a onclick="go('running')">Running Tracker</a></div>
+      <div><h4>More</h4><a onclick="go('recruitment')">Recruitment Updates</a><a onclick="go('gamification')">Leaderboard</a><a onclick="go('dashboard')">Dashboard</a></div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 PhysiNova – AI Physical Job Academy. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ===================== JOBS ===================== -->
+<div class="page" id="p-jobs">
+  <div class="page-hdr"><h1>💼 Government Jobs</h1><p>Physical requirements for all defence, police, and CAPF jobs</p></div>
+  <section class="sec"><div class="container"><div class="tabs" id="jobTabs"></div><div class="g3" id="jobsList"></div></div></section>
+</div>
+
+<!-- ===================== JOB DETAIL ===================== -->
+<div class="page" id="p-job-detail">
+  <div class="page-hdr" id="jdHdr"></div>
+  <section class="sec"><div class="container" id="jdContent"></div></section>
+</div>
+
+<!-- ===================== PHYSICAL TESTS ===================== -->
+<div class="page" id="p-tests">
+  <div class="page-hdr"><h1>🏃 Physical Test Section</h1><p>Complete guide to every physical test</p></div>
+  <section class="sec"><div class="container" id="testsContent"></div></section>
+</div>
+
+<!-- ===================== ELIGIBILITY ===================== -->
+<div class="page" id="p-eligibility">
+  <div class="page-hdr"><h1>🎯 Eligibility Checker</h1><p>Check if you meet the physical requirements for your target job</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:700px">
+      <div class="card" style="padding:2rem">
+        <h2 style="margin-bottom:1.5rem">Enter Your Details</h2>
+        <div class="g2">
+          <div class="fg"><label>Full Name</label><input type="text" id="eName" placeholder="Enter your name"></div>
+          <div class="fg"><label>Age (years)</label><input type="number" id="eAge" placeholder="e.g. 22"></div>
+          <div class="fg"><label>Gender</label><select id="eGender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="fg"><label>Height (cm)</label><input type="number" id="eHeight" placeholder="e.g. 170"></div>
+          <div class="fg"><label>Weight (kg)</label><input type="number" id="eWeight" placeholder="e.g. 65"></div>
+          <div class="fg"><label>Chest (cm)</label><input type="number" id="eChest" placeholder="e.g. 80"></div>
+          <div class="fg"><label>Running Time (minutes for target distance)</label><input type="number" id="eRun" placeholder="e.g. 25"></div>
+          <div class="fg"><label>Education</label><select id="eEdu"><option value="">Select</option><option value="10th">10th Pass</option><option value="12th">12th Pass</option><option value="graduate">Graduate</option></select></div>
+          <div class="fg"><label>Target Job</label><select id="eJob"></select></div>
+        </div>
+        <button class="btn btn-pri btn-block" onclick="checkElig()" style="margin-top:1rem">🎯 Check Eligibility</button>
+        <div id="eligResult"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== AI COACH ===================== -->
+<div class="page" id="p-ai-coach">
+  <div class="page-hdr"><h1>🤖 AI Fitness Coach</h1><p>Get personalized training based on your performance</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:800px">
+      <div class="card" style="padding:2rem;margin-bottom:2rem">
+        <h2 style="margin-bottom:1.5rem">Tell AI About Yourself</h2>
+        <div class="g2">
+          <div class="fg"><label>Target Job</label><select id="aiJob"></select></div>
+          <div class="fg"><label>5km Running Time (min)</label><input type="number" id="aiRun" placeholder="e.g. 28"></div>
+          <div class="fg"><label>Push-ups (max reps)</label><input type="number" id="aiPush" placeholder="e.g. 20"></div>
+          <div class="fg"><label>Pull-ups (max reps)</label><input type="number" id="aiPull" placeholder="e.g. 5"></div>
+          <div class="fg"><label>Sit-ups (max reps)</label><input type="number" id="aiSit" placeholder="e.g. 30"></div>
+          <div class="fg"><label>Long Jump (meters)</label><input type="number" id="aiJump" step="0.1" placeholder="e.g. 4.0"></div>
+          <div class="fg"><label>Fitness Level</label><select id="aiLevel"><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div>
+          <div class="fg"><label>Training Days/Week</label><select id="aiDays"><option value="3">3 Days</option><option value="4">4 Days</option><option value="5">5 Days</option><option value="6">6 Days</option></select></div>
+        </div>
+        <button class="btn btn-pri btn-block" onclick="genAIPlan()">🤖 Generate My Plan</button>
+      </div>
+      <div id="aiResult"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== WORKOUT ===================== -->
+<div class="page" id="p-workout">
+  <div class="page-hdr"><h1>📅 Daily Workout Plan</h1><p>Follow your personalized daily training schedule</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:800px">
+      <div class="tabs" id="woTabs"></div>
+      <div class="card" style="padding:2rem">
+        <h2 style="margin-bottom:.5rem" id="woTitle">Beginner Plan – 4 weeks</h2>
+        <p style="color:var(--txt2);margin-bottom:2rem">Follow this daily schedule for best results</p>
+        <div class="wt-timeline" id="woTimeline"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PROGRESS ===================== -->
+<div class="page" id="p-progress">
+  <div class="page-hdr"><h1>📊 Progress Tracker</h1><p>Track your fitness progress over time</p></div>
+  <section class="sec">
+    <div class="container">
+      <div class="card" style="padding:2rem;margin-bottom:2rem">
+        <h2 style="margin-bottom:1.5rem">Log Today's Performance</h2>
+        <div class="g3">
+          <div class="fg"><label>Running Distance (km)</label><input type="number" id="pgRun" step="0.1" placeholder="e.g. 3"></div>
+          <div class="fg"><label>Running Time (min)</label><input type="number" id="pgRunT" placeholder="e.g. 25"></div>
+          <div class="fg"><label>Push-ups</label><input type="number" id="pgPush" placeholder="e.g. 30"></div>
+          <div class="fg"><label>Sit-ups</label><input type="number" id="pgSit" placeholder="e.g. 35"></div>
+          <div class="fg"><label>Pull-ups</label><input type="number" id="pgPull" placeholder="e.g. 8"></div>
+          <div class="fg"><label>Long Jump (m)</label><input type="number" id="pgJump" step="0.1" placeholder="e.g. 4.2"></div>
+        </div>
+        <button class="btn btn-pri" onclick="logProgress()">💾 Save Progress</button>
+      </div>
+      <div class="card" style="padding:2rem">
+        <h2 style="margin-bottom:1.5rem">Progress Overview</h2>
+        <div id="progBars"></div>
+        <div class="chart-container" style="margin-top:2rem"><canvas id="progChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== FITNESS SCORE ===================== -->
+<div class="page" id="p-fitness-score">
+  <div class="page-hdr"><h1>🏆 Fitness Score</h1><p>Your overall physical readiness assessment</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:800px">
+      <div class="card" style="padding:2rem;text-align:center">
+        <div class="score-circle" style="--rot:302deg"><div class="score-val" id="fsVal">72</div><div class="score-lbl">Physical Readiness</div></div>
+        <div id="fsStatus" style="font-size:1.2rem;font-weight:700;color:var(--sec);margin-bottom:2rem">🟢 Excellent</div>
+        <div class="g2">
+          <div style="padding:1rem"><div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span>Running</span><span style="font-weight:700" id="fsR">70%</span></div><div class="pbar"><div class="pfill green" id="fsRB" style="width:70%"></div></div></div>
+          <div style="padding:1rem"><div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span>Strength</span><span style="font-weight:700" id="fsS">65%</span></div><div class="pbar"><div class="pfill blue" id="fsSB" style="width:65%"></div></div></div>
+          <div style="padding:1rem"><div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span>Endurance</span><span style="font-weight:700" id="fsE">70%</span></div><div class="pbar"><div class="pfill green" id="fsEB" style="width:70%"></div></div></div>
+          <div style="padding:1rem"><div style="display:flex;justify-content:space-between;margin-bottom:.5rem"><span>Jump</span><span style="font-weight:700" id="fsJ">60%</span></div><div class="pbar"><div class="pfill yellow" id="fsJB" style="width:60%"></div></div></div>
+        </div>
+        <button class="btn btn-pri" onclick="calcFitness()" style="margin-top:2rem">🔄 Recalculate Score</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== MOCK TEST ===================== -->
+<div class="page" id="p-mock">
+  <div class="page-hdr"><h1>🧪 Mock Physical Test</h1><p>Practice like the real test day</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:800px">
+      <div class="card" style="padding:2rem;margin-bottom:2rem">
+        <h2 style="margin-bottom:1rem">Start Mock Test</h2>
+        <p style="color:var(--txt2);margin-bottom:1.5rem">Test your running, push-ups, long jump and endurance. Complete each section and record your results.</p>
+        <button class="btn btn-pri btn-lg" onclick="startMock()">🧪 Start Mock Test</button>
+      </div>
+      <div id="mockBody"></div>
+      <div id="mockResult"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== EXERCISES ===================== -->
+<div class="page" id="p-exercises">
+  <div class="page-hdr"><h1>📱 Exercise Library</h1><p>Complete guide to every exercise</p></div>
+  <section class="sec">
+    <div class="container">
+      <div class="tabs" id="exTabs"></div>
+      <div class="g3" id="exList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== RUNNING TRACKER ===================== -->
+<div class="page" id="p-running">
+  <div class="page-hdr"><h1>⏱️ Running Tracker</h1><p>Track your runs in real-time</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:600px">
+      <div class="running-tracker">
+        <div style="font-size:1.2rem;font-weight:600;margin-bottom:.5rem">Current Run</div>
+        <div class="running-display" id="runTimer">00:00:00</div>
+        <div class="running-stats">
+          <div class="running-stat"><div class="val" id="runDist">0.00</div><div class="lbl">KM</div></div>
+          <div class="running-stat"><div class="val" id="runPace">0:00</div><div class="lbl">Min/KM</div></div>
+          <div class="running-stat"><div class="val" id="runCal">0</div><div class="lbl">Calories</div></div>
+        </div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-sec btn-lg" id="runStart" onclick="startRun()">▶️ Start</button>
+          <button class="btn btn-danger btn-lg" id="runStop" onclick="stopRun()" style="display:none">⏹️ Stop</button>
+          <button class="btn btn-out" onclick="addKm()" style="background:#fff">+ Add KM</button>
+        </div>
+      </div>
+      <div class="card" style="padding:2rem;margin-top:2rem"><h3 style="margin-bottom:1rem">Running History</h3><div id="runHistory"></div></div>
+      <div class="card" style="padding:2rem;margin-top:1rem"><h3 style="margin-bottom:.5rem">🏆 Personal Best</h3><p style="color:var(--txt2)" id="runPB">No runs recorded yet.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== GAMIFICATION ===================== -->
+<div class="page" id="p-gamification">
+  <div class="page-hdr"><h1>🏅 Badges & Leaderboard</h1><p>Earn badges and climb the leaderboard</p></div>
+  <section class="sec">
+    <div class="container">
+      <div class="g2">
+        <div><h2 style="margin-bottom:1.5rem">Your Badges</h2><div class="g3" id="badgeList"></div></div>
+        <div><h2 style="margin-bottom:1.5rem">🏆 Leaderboard</h2><div id="lbList"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== NOTIFICATIONS ===================== -->
+<div class="page" id="p-notifications">
+  <div class="page-hdr"><h1>🔔 Notifications</h1><p>Stay updated with your training and recruitment news</p></div>
+  <section class="sec"><div class="container" style="max-width:700px" id="notifList"></div></section>
+</div>
+
+<!-- ===================== RECRUITMENT ===================== -->
+<div class="page" id="p-recruitment">
+  <div class="page-hdr"><h1>📰 Recruitment Updates</h1><p>Latest government job vacancies and updates</p></div>
+  <section class="sec">
+    <div class="container" style="max-width:800px">
+      <div class="tabs" id="recTabs"></div>
+      <div id="recList"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PROFILE ===================== -->
+<div class="page" id="p-profile">
+  <div class="profile-hdr">
+    <div class="profile-avatar" id="profAvatar">U</div>
+    <div><h2 id="profName">Guest User</h2><p id="profTarget">Set up your profile to get started</p></div>
+  </div>
+  <section class="sec">
+    <div class="container" style="max-width:700px">
+      <div class="card" style="padding:2rem">
+        <h2 style="margin-bottom:1.5rem">Edit Profile</h2>
+        <div class="g2">
+          <div class="fg"><label>Name</label><input type="text" id="pName"></div>
+          <div class="fg"><label>Age</label><input type="number" id="pAge"></div>
+          <div class="fg"><label>Gender</label><select id="pGender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="fg"><label>Height (cm)</label><input type="number" id="pHeight"></div>
+          <div class="fg"><label>Weight (kg)</label><input type="number" id="pWeight"></div>
+          <div class="fg"><label>Target Job</label><select id="pTarget"></select></div>
+        </div>
+        <button class="btn btn-pri btn-block" onclick="saveProfile()">💾 Save Profile</button>
+      </div>
+      <div class="card" style="padding:2rem;margin-top:1rem"><h3 style="margin-bottom:1rem">Achievements</h3><div id="profBadges"><p style="color:var(--txt2)">Start training to earn badges.</p></div></div>
+      <div class="card" style="padding:2rem;margin-top:1rem"><h3 style="margin-bottom:1rem">Personal Best</h3><div id="profPB"><p style="color:var(--txt2)">Start training to set personal best.</p></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== DASHBOARD ===================== -->
+<div class="page" id="p-dashboard">
+  <section class="sec" style="padding-top:90px">
+    <div class="container">
+      <div class="dash-hdr"><h2 id="dashGreet">Good Morning! 👋</h2><p id="dashTarget">Target Job: Set your target job</p></div>
+      <div class="g4" style="margin-bottom:2rem">
+        <div class="dash-card"><div class="s-icon">🎯</div><div class="s-val" id="dTarget">-</div><div class="s-lbl">Target Job</div></div>
+        <div class="dash-card"><div class="s-icon">💪</div><div class="s-val" id="dReady">72%</div><div class="s-lbl">Physical Readiness</div></div>
+        <div class="dash-card"><div class="s-icon">🔥</div><div class="s-val" id="dStreak">0</div><div class="s-lbl">Workout Days</div></div>
+        <div class="dash-card"><div class="s-icon">📈</div><div class="s-val" id="dWeekly">0%</div><div class="s-lbl">Weekly Progress</div></div>
+      </div>
+      <div class="g2">
+        <div class="card" style="padding:1.5rem"><h3 style="margin-bottom:1rem">Today's Workout</h3><div id="dWorkout"></div></div>
+        <div class="card" style="padding:1.5rem"><h3 style="margin-bottom:1rem">Next Goal</h3><div id="dGoal"><p style="color:var(--txt2)">Complete your profile and start training.</p></div></div>
+      </div>
+      <div class="card" style="padding:1.5rem;margin-top:1.5rem"><h3 style="margin-bottom:1rem">Recent Activity</h3><div id="dActivity"><p style="color:var(--txt2)">No recent activity. Start training!</p></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ADMIN ===================== -->
+<div class="page" id="p-admin">
+  <div class="admin-sidebar" id="adminSide">
+    <h3 style="margin-bottom:1.5rem;font-size:1rem">🛡️ Admin Panel</h3>
+    <a class="active" onclick="showAdmin('dash')">📊 Dashboard</a>
+    <a onclick="showAdmin('jobs')">💼 Manage Jobs</a>
+    <a onclick="showAdmin('exercises')">📱 Manage Exercises</a>
+    <a onclick="showAdmin('users')">👥 Manage Users</a>
+    <a onclick="showAdmin('recruitment')">📰 Manage Updates</a>
+  </div>
+  <div class="admin-content" id="adminBody"></div>
+</div>
+
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login',this)">Login</button>
+      <button class="modal-tab" onclick="switchTab('signup',this)">Sign Up</button>
+    </div>
+    <div id="tabLogin">
+      <div class="fg"><label>Email</label><input type="email" id="lEmail" placeholder="Enter email"></div>
+      <div class="fg"><label>Password</label><input type="password" id="lPass" placeholder="Enter password"></div>
+      <button class="btn btn-pri btn-block" onclick="doLogin()">Login</button>
+      <p style="text-align:center;margin-top:1rem;font-size:.9rem"><a style="color:var(--pri);text-decoration:none;cursor:pointer" onclick="toast('Password reset link sent!','success')">Forgot Password?</a></p>
+    </div>
+    <div id="tabSignup" style="display:none">
+      <div class="fg"><label>Full Name</label><input type="text" id="sName" placeholder="Enter name"></div>
+      <div class="fg"><label>Email</label><input type="email" id="sEmail" placeholder="Enter email"></div>
+      <div class="fg"><label>Password</label><input type="password" id="sPass" placeholder="Create password"></div>
+      <div class="fg"><label>Confirm Password</label><input type="password" id="sConfirm" placeholder="Confirm password"></div>
+      <button class="btn btn-pri btn-block" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
